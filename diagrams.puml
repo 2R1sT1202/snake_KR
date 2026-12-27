@@ -1,0 +1,47 @@
+@startuml states
+[*] --> ready
+ready --> running : start
+running --> paused : pause
+paused --> running : resume
+running --> lost : collision
+running --> won : full field
+lost --> ready : reset
+won --> ready : reset
+paused --> ready : reset
+running --> ready : reset
+@enduml
+
+@startuml sequence
+actor Player
+participant SnakeApp
+participant SnakeGame
+participant Repository
+Player -> SnakeApp : key(direction)
+SnakeApp -> SnakeGame : turn(direction)
+SnakeApp -> SnakeGame : step()
+alt valid move
+ SnakeGame --> SnakeApp : running
+ SnakeApp -> SnakeApp : draw() / after()
+else collision or full field
+ SnakeGame --> SnakeApp : lost / won
+ SnakeApp -> SnakeApp : stop_clock()
+ SnakeApp -> Repository : save(score, duration, speed, result)
+ SnakeApp -> SnakeApp : draw()
+end
+@enduml
+
+@startuml usecases
+actor Player
+rectangle Snake {
+ usecase "New game" as New
+ usecase "Choose speed" as Speed
+ usecase "Start / pause" as Pause
+ usecase "Change direction" as Turn
+ usecase "View history" as History
+}
+Player --> New
+Player --> Speed
+Player --> Pause
+Player --> Turn
+Player --> History
+@enduml

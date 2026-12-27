@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=LR,bgcolor="white",pad="0.3"];
+ node [shape=ellipse,fontname="DejaVu Sans",fontsize=13]; edge [fontname="DejaVu Sans",fontsize=11];
+ ready -> running [label="start"];
+ running -> paused [label="pause"];
+ paused -> running [label="resume"];
+ running -> lost [label="столкновение"];
+ running -> won [label="полное поле"];
+ lost -> ready [label="reset"];
+ won -> ready [label="reset"];
+}

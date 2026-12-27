@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.3"];
+ node [shape=box,style="rounded,filled",fillcolor="#eaf3ee",fontname="DejaVu Sans",fontsize=13,margin="0.2"];
+ edge [fontname="DejaVu Sans",fontsize=11];
+ user [label="Игрок: клавиатура и кнопки"];
+ ui [label="SnakeApp / main.py\nСобытия · таймер · Canvas"];
+ logic [label="SnakeGame / logic.py\nПравила и состояние"];
+ storage [label="Repository / storage.py\nПараметризованные запросы"];
+ db [label="snake.db\nТаблица games",shape=cylinder];
+ user -> ui; ui -> logic [label="turn / step / reset"]; ui -> storage [label="save / history"]; storage -> db;
+}

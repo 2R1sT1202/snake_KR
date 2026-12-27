@@ -1,0 +1,12 @@
+digraph G {
+ graph [rankdir=TB,bgcolor="white",pad="0.3"];
+ node [shape=box,fontname="DejaVu Sans",fontsize=12,style=rounded]; edge [fontname="DejaVu Sans",fontsize=10];
+ a [label="Tk → SnakeApp.tick()"];
+ b [label="SnakeApp → SnakeGame.step()"];
+ c [label="Новая голова: H + D\nПроверка границ, тела и еды"];
+ d [label="running: draw() → after()"];
+ e [label="lost / won: stop_clock()"];
+ f [label="persist() → Repository.save()"];
+ g [label="draw(): итог партии"];
+ a -> b -> c; c -> d [label="продолжение"]; c -> e [label="завершение"]; e -> f -> g;
+}
